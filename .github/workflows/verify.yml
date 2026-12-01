@@ -1,0 +1,26 @@
+name: Verify retrieval
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements.txt
+      - run: python src/build.py --engine spark
+        env:
+          SPARK_LOCAL_IP: 127.0.0.1
+      - run: python -m unittest discover -s tests -v
+      - run: node --test tests/*.test.mjs
+      - run: python src/spark_app.py --dataset demo_other --query "solar energy"
+        env:
+          SPARK_LOCAL_IP: 127.0.0.1

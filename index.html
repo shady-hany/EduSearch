@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Add your own text documents, search them for exact phrases, and see how the ranking is worked out.">
+<title>EduSearch</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#">EduSearch</a>
+    <nav aria-label="Main">
+      <a href="#documents" data-page="documents">Documents</a>
+      <a href="#search" data-page="search">Search</a>
+      <a href="#validation" data-page="validation">Check results</a>
+      <a href="#index" data-page="index">Positional index</a>
+      <a href="#statistics" data-page="statistics">TF / IDF</a>
+      <a href="#vectors" data-page="vectors">Vectors</a>
+      <a href="#method" data-page="method">Methodology</a>
+    </nav>
+    <div class="tools">
+      <a href="#documents" id="coll-name" title="Go to your documents">No documents</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1"><p id="loading" role="status">Loading…</p></main>
+
+<input type="file" id="global-picker" multiple hidden><input type="file" id="folder-picker" webkitdirectory multiple hidden>
+<div id="dropveil" aria-hidden="true">Drop files to add them</div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<dialog id="paste-dialog" aria-labelledby="paste-title">
+  <form id="paste-form" novalidate>
+    <h2 id="paste-title">Paste text</h2>
+    <label for="p-name">Name <span class="muted">(optional)</span></label>
+    <input id="p-name" type="text" maxlength="80" placeholder="lecture-3-notes.txt" autocomplete="off">
+    <label for="p-text">Text</label>
+    <textarea id="p-text" required placeholder="Paste or type the text here"></textarea>
+    <p id="p-error" class="error" role="alert" hidden></p>
+    <div class="dialog-actions"><button type="button" class="secondary" id="p-cancel">Cancel</button><button type="submit" class="primary">Add document</button></div>
+  </form>
+</dialog>
+<noscript>EduSearch needs JavaScript to build and search the index.</noscript>
+</body></html>

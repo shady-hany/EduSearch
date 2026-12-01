@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.venv/
+.sparkStaging/
+spark-warehouse/
+.DS_Store
